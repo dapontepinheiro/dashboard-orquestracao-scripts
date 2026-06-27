@@ -35,7 +35,7 @@ Browser (HTML + Socket.IO) ←→ Flask + Flask-SocketIO ←→ subprocess (scri
 ## ▶️ Como executar
 
 ```bash
-pip install flask flask-socketio eventlet
+pip install -r requirements.txt
 python app.py
 ```
 
