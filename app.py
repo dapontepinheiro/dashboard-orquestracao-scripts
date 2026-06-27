@@ -19,6 +19,31 @@ SCRIPTS = {
     "exemploScript": {
         "name": "Nome do Script",
         "path": r"./exemploScript.py",
+        "requirements": ["Arquivo 1", "Arquivo 2", "Arquivo 3", "Arquivo 4", "Arquivo 5", "Arquivo 6"]
+    },
+    "exemploScript2": {
+        "name": "Nome do Script 2",
+        "path": r"./exemploScript.py",
+        "requirements": ["Arquivo 1", "Arquivo 2", "Arquivo 3"]
+    },
+    "exemploScript3": {
+        "name": "Nome do Script 3",
+        "path": r"./exemploScript.py",
+        "requirements": ["Arquivo 1", "Arquivo 2", "Arquivo 3"]
+    },
+    "exemploScript4": {
+        "name": "Nome do Script 4",
+        "path": r"./exemploScript.py",
+        "requirements": ["Arquivo 1", "Arquivo 2", "Arquivo 3"]
+    },
+    "exemploScript5": {
+        "name": "Nome do Script 5",
+        "path": r"./exemploScript.py",
+        "requirements": ["Arquivo 1", "Arquivo 2", "Arquivo 3"]
+    },
+    "exemploScript6": {
+        "name": "Nome do Script 6",
+        "path": r"./exemploScript.py",
         "requirements": ["Arquivo 1", "Arquivo 2", "Arquivo 3"]
     }
 }
@@ -106,5 +131,5 @@ def handle_run_script(data):
 
 if __name__ == '__main__':
     print("Dashboard Verboso com Histórico rodando em http://127.0.0.1:5000")
-    # debug=True ativa o auto-reload: o servidor reinicia sozinho ao detectar mudanças no código
+    debug=True # ativa o auto-reload: o servidor reinicia sozinho ao detectar mudanças no código
     socketio.run(app, debug=True, port=5000)
