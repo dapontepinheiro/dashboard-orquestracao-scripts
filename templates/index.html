@@ -5,21 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard de Scripts</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #0b0f14;
-            --panel: #111820;
-            --panel-strong: #151f2a;
-            --panel-soft: #0f151d;
-            --line: #263241;
-            --line-soft: #1c2733;
+            --panel: #0a121b;
+            --panel-strong: #0a121b;
+            --panel-soft: #0a121b;
+            --line: #1a3528;
+            --line-soft: #103a26;
+            --last-run: #0b5935;
             --text: #d7dee8;
             --muted: #8d99a8;
-            --accent: #2dd4bf;
+            --accent: #00ff7bbb;
             --accent-soft: rgba(45, 212, 191, 0.12);
             --danger: #ef476f;
             --console: #05080c;
-            --console-text: #8fffc1;
+            --console-text: #00ee73e9;
             --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
         }
 
@@ -28,10 +31,12 @@
         }
 
         body {
-            font-family: Inter, 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-            background:
-                radial-gradient(circle at top left, rgba(45, 212, 191, 0.12), transparent 32rem),
-                linear-gradient(135deg, #080b10 0%, var(--bg) 46%, #0d1218 100%);
+            font-family: 'JetBrains Mono', monospace;
+            background-color: #080c10;
+            background-image:
+                linear-gradient(rgba(0, 255, 120, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 120, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
             color: var(--text);
             margin: 0;
             padding: 24px;
@@ -49,19 +54,21 @@
             font-weight: 750;
             line-height: 1.1;
             letter-spacing: 0;
+            font-family: 'Cascadia Code', Inter, 'Share Tech Mono', monospace;
         }
 
         h1::before {
             content: "|";
             color: var(--accent);
             margin-right: 10px;
-            font-family: 'Cascadia Code', Consolas, monospace;
+            font-family: 'JetBrains Mono', monospace;
         }
 
         h3 {
             margin: 0;
-            color: #f3f6fa;
-            font-size: 13px;
+            color: var(--accent);
+            font-family: 'Cascadia Code', 'Share Tech Mono', monospace;
+            font-size: 14px;
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -78,7 +85,7 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
-            background: linear-gradient(180deg, var(--panel) 0%, var(--panel-soft) 100%);
+            background: var(--panel);
             padding: 18px;
             border: 1px solid var(--line-soft);
             border-radius: 8px;
@@ -94,7 +101,7 @@
             flex-direction: column;
             gap: 8px;
             padding: 12px 0;
-            border-bottom: 1px solid var(--line-soft);
+            border-bottom: 1px solid rgba(16, 58, 38, 0.3);
             /* Garante que o item pai não corte o filho absoluto */
         }
         .script-item:last-child {
@@ -102,8 +109,8 @@
             padding-bottom: 0;
         }
         .last-run {
-            color: var(--muted);
-            font-family: 'Cascadia Code', Consolas, monospace;
+            color: var(--last-run);
+            font-family: 'Share Tech Mono', 'Cascadia Code', Consolas, monospace;
             font-size: 11px;
             margin-left: 2px;
         }
@@ -190,11 +197,12 @@
 
         button {
             padding: 12px 14px;
-            font-size: 14px;
+            font-size: 13px;
+            font-family: 'Share Tech Mono';
             cursor: pointer;
             background: #162231;
             color: #eef6ff;
-            border: 1px solid #2b3a4d;
+            border: 1px solid #003a4da0;
             border-radius: 4px;
             transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.1s, box-shadow 0.2s;
             text-align: left;
@@ -221,7 +229,7 @@
             display: flex;
             flex-direction: column;
             gap: 14px;
-            background: linear-gradient(180deg, var(--panel-strong) 0%, #0f151d 100%);
+            background: var(--panel);
             padding: 18px;
             border: 1px solid var(--line-soft);
             border-radius: 8px;
@@ -331,14 +339,14 @@
     
     <div class="container">
         <div class="sidebar">
-            <h3>Rotina de Scripts</h3>
+            <h3>[ Rotina de Scripts ]</h3>
             {% for id, info in scripts.items() %}
             <div class="script-item">
                 <button onclick="runScript('{{ id }}')" id="btn-{{ id }}">
                     {{ info.name }}
                 </button>
                 <div class="last-run" id="time-{{ id }}">
-                    Última execução: {{ info.last_run }}
+                    ↳ Última execução: {{ info.last_run }}
                 </div>
                 
                 <!-- Tooltip de Requisitos -->

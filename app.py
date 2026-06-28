@@ -17,32 +17,37 @@ HISTORY_FILE = "execution_history.json"
 
 SCRIPTS = {
     "exemploScript": {
-        "name": "Nome do Script",
+        "name": "nome_script1",
         "path": r"./exemploScript.py",
         "requirements": ["Arquivo 1", "Arquivo 2", "Arquivo 3", "Arquivo 4", "Arquivo 5", "Arquivo 6"]
     },
     "exemploScript2": {
-        "name": "Nome do Script 2",
+        "name": "nome_script2",
         "path": r"./exemploScript.py",
         "requirements": ["Arquivo 1", "Arquivo 2", "Arquivo 3"]
     },
     "exemploScript3": {
-        "name": "Nome do Script 3",
+        "name": "nome_script3",
         "path": r"./exemploScript.py",
         "requirements": ["Arquivo 1", "Arquivo 2", "Arquivo 3"]
     },
     "exemploScript4": {
-        "name": "Nome do Script 4",
+        "name": "nome_script4",
         "path": r"./exemploScript.py",
         "requirements": ["Arquivo 1", "Arquivo 2", "Arquivo 3"]
     },
     "exemploScript5": {
-        "name": "Nome do Script 5",
+        "name": "nome_script5",
         "path": r"./exemploScript.py",
         "requirements": ["Arquivo 1", "Arquivo 2", "Arquivo 3"]
     },
     "exemploScript6": {
-        "name": "Nome do Script 6",
+        "name": "nome_script6",
+        "path": r"./exemploScript.py",
+        "requirements": ["Arquivo 1", "Arquivo 2", "Arquivo 3"]
+    },
+        "exemploScript7": {
+        "name": "nome_script7",
         "path": r"./exemploScript.py",
         "requirements": ["Arquivo 1", "Arquivo 2", "Arquivo 3"]
     }
