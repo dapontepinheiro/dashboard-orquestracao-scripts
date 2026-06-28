@@ -33,9 +33,10 @@ Browser (HTML + Socket.IO) ←→ Flask + Flask-SocketIO ←→ subprocess (scri
 | Socket.IO (JS) | client WebSocket no frontend |
 
 ## ▶️ Como executar
+Crie o arquivo config.py com a secret key para o flask e execute:
 
 ```bash
-pip install flask flask-socketio eventlet
+pip install -r requirements.txt
 python app.py
 ```
 
